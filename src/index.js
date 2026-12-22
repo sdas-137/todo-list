@@ -1,15 +1,10 @@
 // Import JS modules
 import { Item, Project, projectsList } from "./todo.js";
+import { updateStorage, updateList } from "./storage.js";
 
 // Import CSS
 import "./stylesheets/reset.css";
 import "./stylesheets/styles.css";
-
-// Import and use images
-import testImagePath from "./images/test-image.jpg";
-
-const testImage = document.createElement("img"); // or you can use `new Image()`
-testImage.src = testImagePath;
 
 
 /*--- Code ---*/
@@ -20,4 +15,10 @@ defaultProject.addItem(defaultItem);
 console.log(defaultProject);
 
 projectsList.addProject(defaultProject);
+console.log(projectsList.list);
+
+updateStorage();
+console.log(localStorage.getItem("projects"));
+
+updateList();
 console.log(projectsList.list);

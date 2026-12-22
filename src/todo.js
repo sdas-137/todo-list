@@ -48,6 +48,10 @@ class projectsList {
 
     static list = [];
 
+    static clear() {
+        this.list = [];
+    }
+
     static addProject(project) {
         this.list.push(project);
     }
