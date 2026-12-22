@@ -1,7 +1,5 @@
-// Import and use JS
-import * as testModule from "./test-module.js";
-
-console.log(testModule.someText);
+// Import JS modules
+import { Item, Project } from "./todo.js";
 
 // Import CSS
 import "./stylesheets/reset.css";
@@ -14,4 +12,9 @@ const testImage = document.createElement("img"); // or you can use `new Image()`
 testImage.src = testImagePath;
 
 
-console.log("Bye World!");
+/*--- Code ---*/
+
+const defaultProject = new Project("Default Project");
+const defaultItem = new Item("Default Item", "Hello World!", "2026-12-31-T11:59:59", "low");
+defaultProject.addItem(defaultItem);
+console.log(defaultProject);
