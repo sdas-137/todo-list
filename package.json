@@ -1,0 +1,30 @@
+{
+  "name": "webpack-template",
+  "version": "1.0.0",
+  "description": "Template repository for projects using webpack",
+  "main": "index.js",
+  "scripts": {
+    "build": "webpack --config webpack.prod.js",
+    "dev": "webpack serve --config webpack.dev.js",
+    "deploy": "git subtree push --prefix dist origin gh-pages",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdas-137/webpack-template.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/sdas-137/webpack-template/issues"
+  },
+  "homepage": "https://github.com/sdas-137/webpack-template#readme",
+  "devDependencies": {
+    "webpack": "^5.114.1",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.4.1",
+    "webpack-merge": "^6.0.1"
+  }
+}
