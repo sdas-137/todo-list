@@ -42,4 +42,27 @@ class Project {
 }
 
 
-export { Item, Project };
+// Projects list
+
+class projectsList {
+
+    static list = [];
+
+    static addProject(project) {
+        this.list.push(project);
+    }
+
+    static removeProject(project) {
+        const newList = [];
+        for (const storedProject of this.list) {
+            if (storedProject !== project) {
+                newList.push(project);
+            }
+        }
+        this.list = newList;
+    }
+
+}
+
+
+export { Item, Project, projectsList };
