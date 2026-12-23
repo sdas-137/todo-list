@@ -6,7 +6,6 @@ import { createProjectFunctionality, createItemFunctionality, populateProjectsLi
 // Import CSS
 import "./stylesheets/reset.css";
 import "./stylesheets/styles.css";
-import { CodeGenerationResults } from "webpack";
 
 
 /*--- Code ---*/

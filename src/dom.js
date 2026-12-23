@@ -1,6 +1,9 @@
 import { Item, Project, projectsList } from "./todo.js";
 import { updateStorage } from "./storage.js";
 
+
+// Helper class to hold current selected stuff
+
 const current = {
 
     mode: "",
@@ -14,6 +17,7 @@ const current = {
     }
 
 };
+
 
 function createItemCard(project, item) {
 
@@ -176,31 +180,39 @@ function createProjectFunctionality() {
 function createItemFunctionality() {
 
     const createItemForm = document.querySelector(".item-creation-form");
+    const newItemTitle = document.querySelector("#new-item-title");
+    const newItemDescription = document.querySelector("#new-item-description");
+    const newItemDate = document.querySelector("#new-item-date");
+    const newItemRadio = document.querySelectorAll(".item-creation-field > input[type='radio']");
     const createItemButton = document.querySelector(".create-item");
     const cancelItemButton = document.querySelector(".cancel-item");
-
+    
     createItemButton.addEventListener("click", () => {
 
-        const newItemTitle = document.querySelector("#new-item-title");
-        const newItemDescription = document.querySelector("#new-item-description");
-        const newItemDate = document.querySelector("#new-item-date");
-        const newItemRadio = document.querySelectorAll(".item-creation-field > input[type='radio']");
+        if (current.mode === "create") {
 
-        let checkedValue = "high";
-        for (const radio of newItemRadio) {
-            if (radio.checked) {
-                checkedValue = radio.value;
+            let checkedValue = "high";
+            for (const radio of newItemRadio) {
+                if (radio.checked) {
+                    checkedValue = radio.value;
+                }
             }
+
+            current.item = new Item(newItemTitle.value, newItemDescription.value, newItemDate.value, checkedValue);
+            current.project.addItem(current.item);
+            updateStorage();
+
+            const inputItemCard = createItemCard(current.project, current.item);
+            const parentProjectCard = document.querySelector(`[data-id="${current.project.id}"] > .project-items`);
+            parentProjectCard.appendChild(inputItemCard);
+
         }
 
-        current.item = new Item(newItemTitle.value, newItemDescription.value, newItemDate.value, checkedValue);
-        current.project.addItem(current.item);
-        updateStorage();
+        else if (current.mode === "edit") {
 
-        const inputItemCard = createItemCard(current.project, current.item);
-        const parentProjectCard = document.querySelector(`[data-id="${current.project.id}"]`);
-        console.log(current);
-        parentProjectCard.appendChild(inputItemCard);
+            
+
+        }
 
         createItemForm.reset();
 
