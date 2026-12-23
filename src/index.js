@@ -1,7 +1,7 @@
 // Import JS modules
 import { Item, Project, projectsList } from "./todo.js";
 import { updateStorage, updateList } from "./storage.js";
-import { createItemCard, createProjectCard, populateProjectsList } from "./dom.js";
+import { createItemCard, createProjectCard, createProjectFunctionality, populateProjectsList } from "./dom.js";
 
 // Import CSS
 import "./stylesheets/reset.css";
@@ -18,3 +18,4 @@ updateStorage();
 updateList();
 
 populateProjectsList();
+createProjectFunctionality();

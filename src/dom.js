@@ -99,4 +99,30 @@ function populateProjectsList() {
 
 }
 
-export { createItemCard, createProjectCard, populateProjectsList };
+function createProjectFunctionality() {
+
+    const formArea = document.querySelector(".project-creation-form");
+    const newProjectButton = document.querySelector(".new-project");
+    const newProjectName = document.querySelector("#new-project-name");
+    const createProjectButton = document.querySelector(".create-project");
+    const cancelProjectButton = document.querySelector(".cancel-project");
+
+    newProjectButton.addEventListener("click", () => {
+        formArea.removeAttribute("hidden");
+    });
+
+    createProjectButton.addEventListener("click", () => {
+        const newProject = new Project(newProjectName.value);
+        projectsList.addProject(newProject);
+        updateStorage();
+        populateProjectsList();
+        formArea.setAttribute("hidden", "");
+    });
+
+    cancelProjectButton.addEventListener("click", () => {
+        formArea.setAttribute("hidden", "");
+    });
+
+}
+
+export { createItemCard, createProjectCard, populateProjectsList, createProjectFunctionality };

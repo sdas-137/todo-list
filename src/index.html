@@ -9,6 +9,15 @@
 <body>
     <h1 class="site-title">ToDo List</h1>
     <h2 class="projects-title">Your Projects</h2>
+    <button class="new-project">+ Project</button>
+    <form class="project-creation-form" hidden>
+        <div class="field">
+            <label for="new-project-name">Project Name:</label>
+            <input type="text" id="new-project-name" name="new-project-name">
+            <button type="reset" class="create-project">Create Project</button>
+            <button type="reset" class="cancel-project">Cancel</button>
+        </div>
+    </form>
     <div class="projects"></div>
 </body>
 </html>
