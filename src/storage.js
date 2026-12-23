@@ -1,4 +1,4 @@
-import { Project, projectsList } from "./todo.js";
+import { Project, projectsList , CustomList} from "./todo.js";
 
 function updateStorage() {
     localStorage.setItem("projects", JSON.stringify(projectsList.list));
@@ -13,7 +13,7 @@ function updateList() {
     // Copy name and items of stored projects
     for (const projectProperties of storageList) {
         const project = new Project(projectProperties.name);
-        project.items = projectProperties.items;
+        project.items = new CustomList(...projectProperties.items);
         projectsList.addProject(project);
     }
 

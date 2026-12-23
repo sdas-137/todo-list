@@ -1,3 +1,17 @@
+// Helper class to keep code DRY
+class CustomList extends Array {
+
+    remove(item) {
+        for (let i = 0; i < this.length; i++) {
+            if (this[i] === item) {
+                this.splice(i, 1);
+                break;
+            }
+        }
+    }
+
+}
+
 // Item class
 
 class Item {
@@ -18,11 +32,11 @@ class Project {
 
     constructor(name) {
         this.name = name;
-        this.items = [];
+        this.items = new CustomList();
     }
 
     clear() {
-        this.items = [];
+        this.items = new CustomList();
     }
 
     addItem(item) {
@@ -30,13 +44,7 @@ class Project {
     }
 
     removeItem(item) {
-        const newItems = [];
-        for (const storedItem of this.items) {
-            if (storedItem !== item) {
-                newItems.push(item);
-            }
-        }
-        this.items = newItems;
+        this.items.remove(item);
     }
 
 }
@@ -46,10 +54,10 @@ class Project {
 
 class projectsList {
 
-    static list = [];
+    static list = new CustomList();
 
     static clear() {
-        this.list = [];
+        this.list = new CustomList();
     }
 
     static addProject(project) {
@@ -57,16 +65,10 @@ class projectsList {
     }
 
     static removeProject(project) {
-        const newList = [];
-        for (const storedProject of this.list) {
-            if (storedProject !== project) {
-                newList.push(project);
-            }
-        }
-        this.list = newList;
+        this.list.remove(project);
     }
 
 }
 
 
-export { Item, Project, projectsList };
+export { Item, Project, projectsList, CustomList };
