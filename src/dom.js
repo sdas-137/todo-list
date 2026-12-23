@@ -1,8 +1,19 @@
 import { Item, Project, projectsList } from "./todo.js";
 import { updateStorage } from "./storage.js";
 
-let currentProject = new Project("");
-let currentMode = "";
+const current = {
+
+    mode: "",
+    project: new Project(""),
+    item: new Item("", "", "", ""),
+
+    updateCurrent: function(newMode, newProject, newItem) {
+        this.mode = newMode;
+        this.project = newProject;
+        this.item = newItem;
+    }
+
+};
 
 function createItemCard(project, item) {
 
@@ -57,11 +68,11 @@ function createItemCard(project, item) {
     editButton.addEventListener("click", () => {
         const itemCreationProject = document.querySelector(".item-creation-project");
         itemCreationProject.textContent = `In project: ${project.name}`;
-        currentProject = project;
-        currentMode = "edit";
+        current.updateCurrent("edit", project, item);
     });
 
     itemCard.append(itemCardTitle, itemCardDueDate, toggleHiddenButton, itemCardHidden, deleteButton, editButton);
+    itemCard.dataset.id = item.id;
 
     return itemCard;
 
@@ -94,8 +105,7 @@ function createProjectCard(project) {
     newItemButton.addEventListener("click", () => {
         const itemCreationProject = document.querySelector(".item-creation-project");
         itemCreationProject.textContent = `For project: ${project.name}`;
-        currentProject = project;
-        currentMode = "create";
+        current.updateCurrent("create", project, current.item);
     });
 
     const projectCardItems = document.createElement("div");
@@ -114,6 +124,7 @@ function createProjectCard(project) {
     });
 
     projectCard.append(projectCardName, deleteProjectButton, newItemButton, toggleItemsButton, projectCardItems);
+    projectCard.dataset.id = project.id;
 
     return projectCard;
 
@@ -141,6 +152,7 @@ function createProjectFunctionality() {
     const newProjectName = document.querySelector("#new-project-name");
     const createProjectButton = document.querySelector(".create-project");
     const cancelProjectButton = document.querySelector(".cancel-project");
+    const projectsListCard = document.querySelector(".projects");
 
     newProjectButton.addEventListener("click", () => {
         formArea.removeAttribute("hidden");
@@ -150,7 +162,7 @@ function createProjectFunctionality() {
         const newProject = new Project(newProjectName.value);
         projectsList.addProject(newProject);
         updateStorage();
-        populateProjectsList();
+        projectsListCard.appendChild(createProjectCard(newProject));
         formArea.setAttribute("hidden", "");
     });
 
@@ -168,22 +180,30 @@ function createItemFunctionality() {
     const cancelItemButton = document.querySelector(".cancel-item");
 
     createItemButton.addEventListener("click", () => {
+
         const newItemTitle = document.querySelector("#new-item-title");
         const newItemDescription = document.querySelector("#new-item-description");
         const newItemDate = document.querySelector("#new-item-date");
         const newItemRadio = document.querySelectorAll(".item-creation-field > input[type='radio']");
+
         let checkedValue = "high";
         for (const radio of newItemRadio) {
             if (radio.checked) {
                 checkedValue = radio.value;
             }
         }
-        const inputItem = new Item(newItemTitle.value, newItemDescription.value, newItemDate.value, checkedValue);
-        currentProject.addItem(inputItem);
-        const inputItemCard = createItemCard(currentProject, inputItem);
+
+        current.item = new Item(newItemTitle.value, newItemDescription.value, newItemDate.value, checkedValue);
+        current.project.addItem(current.item);
         updateStorage();
-        populateProjectsList();
+
+        const inputItemCard = createItemCard(current.project, current.item);
+        const parentProjectCard = document.querySelector(`[data-id="${current.project.id}"]`);
+        console.log(current);
+        parentProjectCard.appendChild(inputItemCard);
+
         createItemForm.reset();
+
     });
 
     cancelItemButton.addEventListener("click", () => {

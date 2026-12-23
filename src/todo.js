@@ -21,6 +21,7 @@ class Item {
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
+        this.id = crypto.randomUUID();
     }
 
 }
@@ -33,6 +34,7 @@ class Project {
     constructor(name) {
         this.name = name;
         this.items = new CustomList();
+        this.id = crypto.randomUUID();
     }
 
     clear() {
