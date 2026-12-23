@@ -2,7 +2,7 @@ import { Item, Project, projectsList } from "./todo.js";
 import { updateStorage } from "./storage.js";
 
 let currentProject = new Project("");
-
+let currentMode = "";
 
 function createItemCard(project, item) {
 
@@ -46,10 +46,22 @@ function createItemCard(project, item) {
     deleteButton.addEventListener("click", () => {
         project.removeItem(item);
         updateStorage();
-        populateProjectsList();
+        itemCard.remove();
     });
 
-    itemCard.append(itemCardTitle, itemCardDueDate, toggleHiddenButton, itemCardHidden, deleteButton);
+    const editButton = document.createElement("button");
+    editButton.classList.add("edit-item");
+    editButton.textContent = "Edit Item";
+    editButton.command = "show-modal";
+    editButton.setAttribute("commandfor", "item-creation-dialog");
+    editButton.addEventListener("click", () => {
+        const itemCreationProject = document.querySelector(".item-creation-project");
+        itemCreationProject.textContent = `In project: ${project.name}`;
+        currentProject = project;
+        currentMode = "edit";
+    });
+
+    itemCard.append(itemCardTitle, itemCardDueDate, toggleHiddenButton, itemCardHidden, deleteButton, editButton);
 
     return itemCard;
 
@@ -71,7 +83,7 @@ function createProjectCard(project) {
     deleteProjectButton.addEventListener("click", () => {
         projectsList.removeProject(project);
         updateStorage();
-        populateProjectsList();
+        projectCard.remove();
     });
 
     const newItemButton = document.createElement("button");
@@ -83,6 +95,7 @@ function createProjectCard(project) {
         const itemCreationProject = document.querySelector(".item-creation-project");
         itemCreationProject.textContent = `For project: ${project.name}`;
         currentProject = project;
+        currentMode = "create";
     });
 
     const projectCardItems = document.createElement("div");
@@ -92,7 +105,15 @@ function createProjectCard(project) {
         projectCardItems.appendChild(itemCard);
     }
 
-    projectCard.append(projectCardName, deleteProjectButton, newItemButton, projectCardItems);
+    const toggleItemsButton = document.createElement("button");
+    toggleItemsButton.classList.add("show-items");
+    toggleItemsButton.textContent = "Hide Items";
+    toggleItemsButton.addEventListener("click", () => {
+        projectCardItems.toggleAttribute("hidden");
+        toggleItemsButton.textContent = (projectCardItems.hasAttribute("hidden")) ? `Show Items (${project.items.length})` : "Hide Items";
+    });
+
+    projectCard.append(projectCardName, deleteProjectButton, newItemButton, toggleItemsButton, projectCardItems);
 
     return projectCard;
 
@@ -159,6 +180,7 @@ function createItemFunctionality() {
         }
         const inputItem = new Item(newItemTitle.value, newItemDescription.value, newItemDate.value, checkedValue);
         currentProject.addItem(inputItem);
+        const inputItemCard = createItemCard(currentProject, inputItem);
         updateStorage();
         populateProjectsList();
         createItemForm.reset();
