@@ -1,5 +1,7 @@
 import { Item, Project, projectsList } from "./todo.js";
-import { updateStorage, updateList } from "./storage.js";
+import { updateStorage } from "./storage.js";
+
+let currentProject = new Project("");
 
 
 function createItemCard(project, item) {
@@ -72,6 +74,17 @@ function createProjectCard(project) {
         populateProjectsList();
     });
 
+    const newItemButton = document.createElement("button");
+    newItemButton.classList.add("new-item");
+    newItemButton.textContent = "+ Item";
+    newItemButton.command = "show-modal";
+    newItemButton.setAttribute("commandfor", "item-creation-dialog");
+    newItemButton.addEventListener("click", () => {
+        const itemCreationProject = document.querySelector(".item-creation-project");
+        itemCreationProject.textContent = `For project: ${project.name}`;
+        currentProject = project;
+    });
+
     const projectCardItems = document.createElement("div");
     projectCardItems.classList.add("project-items");
     for (const item of project.items) {
@@ -79,7 +92,7 @@ function createProjectCard(project) {
         projectCardItems.appendChild(itemCard);
     }
 
-    projectCard.append(projectCardName, deleteProjectButton, projectCardItems);
+    projectCard.append(projectCardName, deleteProjectButton, newItemButton, projectCardItems);
 
     return projectCard;
 
@@ -98,6 +111,7 @@ function populateProjectsList() {
     }
 
 }
+
 
 function createProjectFunctionality() {
 
@@ -125,4 +139,35 @@ function createProjectFunctionality() {
 
 }
 
-export { createItemCard, createProjectCard, populateProjectsList, createProjectFunctionality };
+
+function createItemFunctionality() {
+
+    const createItemForm = document.querySelector(".item-creation-form");
+    const createItemButton = document.querySelector(".create-item");
+    const cancelItemButton = document.querySelector(".cancel-item");
+
+    createItemButton.addEventListener("click", () => {
+        const newItemTitle = document.querySelector("#new-item-title");
+        const newItemDescription = document.querySelector("#new-item-description");
+        const newItemDate = document.querySelector("#new-item-date");
+        const newItemRadio = document.querySelectorAll(".item-creation-field > input[type='radio']");
+        let checkedValue = "high";
+        for (const radio of newItemRadio) {
+            if (radio.checked) {
+                checkedValue = radio.value;
+            }
+        }
+        const inputItem = new Item(newItemTitle.value, newItemDescription.value, newItemDate.value, checkedValue);
+        currentProject.addItem(inputItem);
+        updateStorage();
+        populateProjectsList();
+        createItemForm.reset();
+    });
+
+    cancelItemButton.addEventListener("click", () => {
+        createItemForm.reset();
+    });
+
+}
+
+export { createItemCard, createProjectCard, populateProjectsList, createProjectFunctionality, createItemFunctionality };
