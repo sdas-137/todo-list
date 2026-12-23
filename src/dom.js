@@ -1,45 +1,102 @@
 import { Item, Project, projectsList } from "./todo.js";
 import { updateStorage, updateList } from "./storage.js";
 
-function createItemCard(item) {
+
+function createItemCard(project, item) {
 
     const itemCard = document.createElement("div");
+    itemCard.classList.add("item");
+    itemCard.dataset.priority = item.priority; // For CSS
 
     const itemCardTitle = document.createElement("h4");
+    itemCardTitle.classList.add("item-title");
     itemCardTitle.textContent = item.title;
 
-    const itemCardDescription = document.createElement("p");
-    itemCardDescription.textContent = item.description;
-
     const itemCardDueDate = document.createElement("p");
+    itemCardDueDate.classList.add("due-date");
     itemCardDueDate.textContent = `Due date: ${item.dueDate}`;
 
+    const itemCardHidden = document.createElement("div");
+    itemCardHidden.classList.add("hidden");
+
+    const itemCardDescription = document.createElement("p");
+    itemCardDescription.classList.add("description");
+    itemCardDescription.textContent = item.description;
+
     const itemCardPriority = document.createElement("p");
+    itemCardPriority.classList.add("priority");
     itemCardPriority.textContent = `Priority: ${item.priority}`;
 
-    itemCard.append(itemCardTitle, itemCardDescription, itemCardDueDate, itemCardPriority);
+    itemCardHidden.append(itemCardDescription, itemCardPriority);
+    itemCardHidden.setAttribute("hidden", "");
+
+    const toggleHiddenButton = document.createElement("button");
+    toggleHiddenButton.classList.add("toggle-hidden");
+    toggleHiddenButton.textContent = "Show More";
+    toggleHiddenButton.addEventListener("click", () => {
+        itemCardHidden.toggleAttribute("hidden");
+        toggleHiddenButton.textContent = (itemCardHidden.hasAttribute("hidden")) ? "Show More" : "Show Less";
+    });
+
+    const deleteButton = document.createElement("button");
+    deleteButton.classList.add("remove-item");
+    deleteButton.textContent = "Remove Item";
+    deleteButton.addEventListener("click", () => {
+        project.removeItem(item);
+        updateStorage();
+        populateProjectsList();
+    });
+
+    itemCard.append(itemCardTitle, itemCardDueDate, toggleHiddenButton, itemCardHidden, deleteButton);
 
     return itemCard;
 
 }
 
+
 function createProjectCard(project) {
     
     const projectCard = document.createElement("div");
+    projectCard.classList.add("project");
 
     const projectCardName = document.createElement("h3");
+    projectCardName.classList.add("project-name");
     projectCardName.textContent = project.name;
 
+    const deleteProjectButton = document.createElement("button");
+    deleteProjectButton.classList.add("delete-project");
+    deleteProjectButton.textContent = "Delete Project";
+    deleteProjectButton.addEventListener("click", () => {
+        projectsList.removeProject(project);
+        updateStorage();
+        populateProjectsList();
+    });
+
     const projectCardItems = document.createElement("div");
+    projectCardItems.classList.add("project-items");
     for (const item of project.items) {
-        const itemCard = createItemCard(item);
+        const itemCard = createItemCard(project, item);
         projectCardItems.appendChild(itemCard);
     }
 
-    projectCard.append(projectCardName, projectCardItems);
+    projectCard.append(projectCardName, deleteProjectButton, projectCardItems);
 
     return projectCard;
 
 }
 
-export { createItemCard, createProjectCard };
+
+function populateProjectsList() {
+
+    const projectsListCard = document.querySelector(".projects");
+
+    projectsListCard.replaceChildren(); // Clear container first
+
+    for (const project of projectsList.list) { // Then populate
+        const projectCard = createProjectCard(project);
+        projectsListCard.appendChild(projectCard);
+    }
+
+}
+
+export { createItemCard, createProjectCard, populateProjectsList };
