@@ -91,6 +91,41 @@ function createProjectCard(project) {
     projectCardName.classList.add("project-name");
     projectCardName.textContent = project.name;
 
+    const renameProjectButton = document.createElement("button");
+    renameProjectButton.classList.add("rename-project");
+    renameProjectButton.textContent = "Rename Project";
+    renameProjectButton.addEventListener("click", () => {
+
+        const renameProjectInput = document.createElement("input");
+        renameProjectInput.type = "text";
+        renameProjectInput.value = project.name;
+        projectCardName.textContent = "";
+        projectCardName.appendChild(renameProjectInput);
+        renameProjectInput.focus();
+
+        const confirmRenameProjectButton = document.createElement("button");
+        confirmRenameProjectButton.classList.add("confirm-project.rename");
+        confirmRenameProjectButton.textContent = "Confirm";
+        confirmRenameProjectButton.addEventListener("click", () => {
+            project.name = renameProjectInput.value;
+            updateStorage();
+            projectCardName.textContent = project.name;
+            projectCardName.appendChild(renameProjectButton);
+        });
+        projectCardName.appendChild(confirmRenameProjectButton);
+
+        const cancelRenameProjectButton = document.createElement("button");
+        cancelRenameProjectButton.classList.add("cancel-project-rename");
+        cancelRenameProjectButton.textContent = "Cancel";
+        cancelRenameProjectButton.addEventListener("click", () => {
+            projectCardName.textContent = project.name;
+            projectCardName.appendChild(renameProjectButton);
+        });
+        projectCardName.appendChild(cancelRenameProjectButton);
+        
+    });
+    projectCardName.appendChild(renameProjectButton);
+
     const deleteProjectButton = document.createElement("button");
     deleteProjectButton.classList.add("delete-project");
     deleteProjectButton.textContent = "Delete Project";
@@ -256,7 +291,7 @@ function updateItemCard(item) {
     itemCard.querySelector(".hidden").querySelector(".description").textContent = item.description;
     itemCard.querySelector(".hidden").querySelector(".priority").textContent = `Priority: ${item.priority}`;
 
-    itemCard.dataset.priority = item.priority
+    itemCard.dataset.priority = item.priority;
 
 }
 
