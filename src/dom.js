@@ -23,6 +23,7 @@ function createItemCard(project, item) {
 
     const itemCard = document.createElement("div");
     itemCard.classList.add("item");
+    itemCard.dataset.id = item.id;
     itemCard.dataset.priority = item.priority; // For CSS
 
     const itemCardTitle = document.createElement("h4");
@@ -70,13 +71,11 @@ function createItemCard(project, item) {
     editButton.command = "show-modal";
     editButton.setAttribute("commandfor", "item-creation-dialog");
     editButton.addEventListener("click", () => {
-        const itemCreationProject = document.querySelector(".item-creation-project");
-        itemCreationProject.textContent = `In project: ${project.name}`;
         current.updateCurrent("edit", project, item);
+        configureModalValues();
     });
 
     itemCard.append(itemCardTitle, itemCardDueDate, toggleHiddenButton, itemCardHidden, deleteButton, editButton);
-    itemCard.dataset.id = item.id;
 
     return itemCard;
 
@@ -107,9 +106,8 @@ function createProjectCard(project) {
     newItemButton.command = "show-modal";
     newItemButton.setAttribute("commandfor", "item-creation-dialog");
     newItemButton.addEventListener("click", () => {
-        const itemCreationProject = document.querySelector(".item-creation-project");
-        itemCreationProject.textContent = `For project: ${project.name}`;
         current.updateCurrent("create", project, current.item);
+        configureModalValues();
     });
 
     const projectCardItems = document.createElement("div");
@@ -230,9 +228,26 @@ function createItemFunctionality() {
 
 }
 
-function updateItemCard(item) {
 
-    console.log(item.id);
+function configureModalValues() {
+
+    const itemCreationHeading = document.querySelector(".item-creation-heading");
+    const itemCreationProject = document.querySelector(".item-creation-project");
+    const createItemButton = document.querySelector(".create-item");
+
+    function setModalValues(heading, projectName, createItemButtonText) {
+        itemCreationHeading.textContent = heading;
+        itemCreationProject.textContent = projectName;
+        createItemButton.textContent = createItemButtonText;
+    }
+
+    if (current.mode === "edit") setModalValues("Edit Item", `In Project: ${current.project.name}`, "Edit");
+    else setModalValues("New Item", `For Project: ${current.project.name}`, "Create");
+    
+}
+
+
+function updateItemCard(item) {
 
     const itemCard = document.querySelector(`[data-id="${item.id}"]`);
 
@@ -240,6 +255,8 @@ function updateItemCard(item) {
     itemCard.querySelector(".due-date").textContent = `Due date: ${item.dueDate}`;
     itemCard.querySelector(".hidden").querySelector(".description").textContent = item.description;
     itemCard.querySelector(".hidden").querySelector(".priority").textContent = `Priority: ${item.priority}`;
+
+    itemCard.dataset.priority = item.priority
 
 }
 
