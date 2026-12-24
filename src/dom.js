@@ -188,15 +188,15 @@ function createItemFunctionality() {
     const cancelItemButton = document.querySelector(".cancel-item");
     
     createItemButton.addEventListener("click", () => {
+        
+        let checkedValue = "high";
+        for (const radio of newItemRadio) {
+            if (radio.checked) {
+                checkedValue = radio.value;
+            }
+        }
 
         if (current.mode === "create") {
-
-            let checkedValue = "high";
-            for (const radio of newItemRadio) {
-                if (radio.checked) {
-                    checkedValue = radio.value;
-                }
-            }
 
             current.item = new Item(newItemTitle.value, newItemDescription.value, newItemDate.value, checkedValue);
             current.project.addItem(current.item);
@@ -210,7 +210,13 @@ function createItemFunctionality() {
 
         else if (current.mode === "edit") {
 
-            
+            current.item.title = newItemTitle.value;
+            current.item.description = newItemDescription.value;
+            current.item.dueDate = newItemDate.value;
+            current.item.priority = checkedValue;
+
+            updateStorage();
+            updateItemCard(current.item);
 
         }
 
@@ -221,6 +227,19 @@ function createItemFunctionality() {
     cancelItemButton.addEventListener("click", () => {
         createItemForm.reset();
     });
+
+}
+
+function updateItemCard(item) {
+
+    console.log(item.id);
+
+    const itemCard = document.querySelector(`[data-id="${item.id}"]`);
+
+    itemCard.querySelector(".item-title").textContent = item.title;
+    itemCard.querySelector(".due-date").textContent = `Due date: ${item.dueDate}`;
+    itemCard.querySelector(".hidden").querySelector(".description").textContent = item.description;
+    itemCard.querySelector(".hidden").querySelector(".priority").textContent = `Priority: ${item.priority}`;
 
 }
 
