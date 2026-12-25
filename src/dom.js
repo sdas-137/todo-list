@@ -19,6 +19,13 @@ const current = {
 };
 
 
+// Helper function to ensure non empty user input
+
+function noEmptyInput(input, type) {
+    return (input.trim() === "") ? `Unnamed ${type}` : input;
+}
+
+
 function createItemCard(project, item) {
 
     const itemCard = document.createElement("div");
@@ -110,7 +117,7 @@ function createProjectCard(project) {
         confirmRenameProjectButton.classList.add("confirm-project.rename");
         confirmRenameProjectButton.textContent = "Confirm";
         confirmRenameProjectButton.addEventListener("click", () => {
-            project.name = renameProjectInput.value;
+            project.name = noEmptyInput(renameProjectInput.value, "Project");
             updateStorage();
             projectCardName.textContent = project.name;
             projectCardName.appendChild(renameProjectButton);
@@ -200,7 +207,7 @@ function createProjectFunctionality() {
     });
 
     createProjectButton.addEventListener("click", () => {
-        const newProject = new Project(newProjectName.value);
+        const newProject = new Project(noEmptyInput(newProjectName.value, "Project"));
         projectsList.addProject(newProject);
         updateStorage();
         projectsListCard.appendChild(createProjectCard(newProject));
@@ -237,7 +244,7 @@ function createItemFunctionality() {
 
         if (current.mode === "create") {
 
-            current.item = new Item(newItemTitle.value, newItemDescription.value, newItemDate.value, checkedValue);
+            current.item = new Item(noEmptyInput(newItemTitle.value, "Item"), newItemDescription.value, newItemDate.value, checkedValue);
             current.project.addItem(current.item);
 
             const inputItemCard = createItemCard(current.project, current.item);
@@ -252,7 +259,7 @@ function createItemFunctionality() {
             parentProjectCard.removeChild(document.querySelector(`[data-id="${current.item.id}"]`));
 
             // Update item values
-            current.item.title = newItemTitle.value;
+            current.item.title = noEmptyInput(newItemTitle.value, "Item");
             current.item.description = newItemDescription.value;
             current.item.dueDate = newItemDate.value;
             current.item.priority = checkedValue;
