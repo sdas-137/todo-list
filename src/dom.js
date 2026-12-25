@@ -98,6 +98,8 @@ function createProjectCard(project) {
 
         const renameProjectInput = document.createElement("input");
         renameProjectInput.type = "text";
+        renameProjectInput.id = "rename-project-input";
+        renameProjectInput.name = "rename-project-input";
         renameProjectInput.value = project.name;
         projectCardName.textContent = "";
         projectCardName.appendChild(renameProjectInput);
@@ -221,6 +223,8 @@ function createItemFunctionality() {
     const cancelItemButton = document.querySelector(".cancel-item");
     
     createItemButton.addEventListener("click", () => {
+
+        const parentProjectCard = document.querySelector(`[data-id="${current.project.id}"] > .project-items`);
         
         let checkedValue = "high";
         for (const radio of newItemRadio) {
@@ -233,25 +237,38 @@ function createItemFunctionality() {
 
             current.item = new Item(newItemTitle.value, newItemDescription.value, newItemDate.value, checkedValue);
             current.project.addItem(current.item);
-            updateStorage();
 
             const inputItemCard = createItemCard(current.project, current.item);
-            const parentProjectCard = document.querySelector(`[data-id="${current.project.id}"] > .project-items`);
             parentProjectCard.appendChild(inputItemCard);
 
         }
 
         else if (current.mode === "edit") {
 
+            // Remove item
+            current.project.removeItem(current.item);
+            parentProjectCard.removeChild(document.querySelector(`[data-id="${current.item.id}"]`));
+
+            // Update item values
             current.item.title = newItemTitle.value;
             current.item.description = newItemDescription.value;
             current.item.dueDate = newItemDate.value;
             current.item.priority = checkedValue;
 
-            updateStorage();
-            updateItemCard(current.item);
+            // Add item to new project
+            const selectedProjectID = document.querySelector("#select-project").selectedOptions[0].value;
+            for (const project of projectsList.list) {
+                if (project.id === selectedProjectID) {
+                    project.addItem(current.item);
+                    const inputItemCard = createItemCard(project, current.item);
+                    document.querySelector(`[data-id="${selectedProjectID}"] > .project-items`).appendChild(inputItemCard);
+                    break;
+                }
+            }
 
         }
+
+        updateStorage();
 
         createItemForm.reset();
 
@@ -276,23 +293,32 @@ function configureModalValues() {
         createItemButton.textContent = createItemButtonText;
     }
 
-    if (current.mode === "edit") setModalValues("Edit Item", `In Project: ${current.project.name}`, "Edit");
+    if (current.mode === "edit") {
+
+        setModalValues("Edit Item", "", "Edit");
+
+        // Create option to change project when editing item
+        const selectNewProjectLabel = document.createElement("label");
+        const selectNewProject = document.createElement("select");
+        selectNewProject.id = "select-project";
+        selectNewProject.name = "select-project";
+        selectNewProjectLabel.textContent = "Change Project: ";
+        selectNewProjectLabel.setAttribute("for", selectNewProject.id);
+
+        for (const project of projectsList.list) {
+            const projectOption = document.createElement("option");
+            projectOption.textContent = project.name;
+            projectOption.value = project.id;
+            if (current.project === project) projectOption.setAttribute("selected", "");
+            selectNewProject.appendChild(projectOption);
+        }
+
+        itemCreationProject.append(selectNewProjectLabel, selectNewProject);
+
+    }
+
     else setModalValues("New Item", `For Project: ${current.project.name}`, "Create");
     
-}
-
-
-function updateItemCard(item) {
-
-    const itemCard = document.querySelector(`[data-id="${item.id}"]`);
-
-    itemCard.querySelector(".item-title").textContent = item.title;
-    itemCard.querySelector(".due-date").textContent = `Due date: ${item.dueDate}`;
-    itemCard.querySelector(".hidden").querySelector(".description").textContent = item.description;
-    itemCard.querySelector(".hidden").querySelector(".priority").textContent = `Priority: ${item.priority}`;
-
-    itemCard.dataset.priority = item.priority;
-
 }
 
 export { createItemCard, createProjectCard, populateProjectsList, createProjectFunctionality, createItemFunctionality };
