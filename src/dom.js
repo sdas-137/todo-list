@@ -2,8 +2,13 @@ import { Item, Project, projectsList } from "./todo.js";
 import { updateStorage } from "./storage.js";
 
 
-// Helper class to hold current selected stuff
-
+/* Helper class to hold current selected stuff
+** mode possible values:
+**  create
+**  edit
+**  delete-item
+**  delete-project
+*/
 const current = {
 
     mode: "",
@@ -19,10 +24,21 @@ const current = {
 };
 
 
-// Helper function to ensure non empty user input
+/* Helper function to sanitize user title input
+** type possible values:
+**  Item
+**  Project
+*/
+function sanitizeTitleInput(input, type) {
 
-function noEmptyInput(input, type) {
-    return (input.trim() === "") ? `Unnamed ${type}` : input;
+    let newInput = (input.trim() === "") ? `Unnamed ${type}` : input;
+    let repeatCount;
+    if (type === "Item") {
+
+    }
+
+    return newInput;
+
 }
 
 
@@ -117,7 +133,7 @@ function createProjectCard(project) {
         confirmRenameProjectButton.classList.add("confirm-project-rename");
         confirmRenameProjectButton.textContent = "Confirm";
         confirmRenameProjectButton.addEventListener("click", () => {
-            project.name = noEmptyInput(renameProjectInput.value, "Project");
+            project.name = sanitizeTitleInput(renameProjectInput.value, "Project");
             updateStorage();
             projectCardName.textContent = project.name;
             projectCardName.appendChild(renameProjectButton);
@@ -187,7 +203,7 @@ function populateProjectsList() {
 
     for (const project of projectsList.list) { // Then populate
         const projectCard = createProjectCard(project);
-        projectsListCard.appendChild(projectCard);
+        projectsListCard.prepend(projectCard);
     }
 
 }
@@ -207,7 +223,7 @@ function createProjectFunctionality() {
     });
 
     createProjectButton.addEventListener("click", () => {
-        const newProject = new Project(noEmptyInput(newProjectName.value, "Project"));
+        const newProject = new Project(sanitizeTitleInput(newProjectName.value, "Project"));
         projectsList.addProject(newProject);
         updateStorage();
         projectsListCard.prepend(createProjectCard(newProject));
@@ -244,7 +260,7 @@ function createItemFunctionality() {
 
         if (current.mode === "create") {
 
-            current.item = new Item(noEmptyInput(newItemTitle.value, "Item"), newItemDescription.value, newItemDate.value, checkedValue);
+            current.item = new Item(sanitizeTitleInput(newItemTitle.value, "Item"), newItemDescription.value, newItemDate.value, checkedValue);
             current.project.addItem(current.item);
 
             const inputItemCard = createItemCard(current.project, current.item);
@@ -265,7 +281,7 @@ function createItemFunctionality() {
             const selectedProjectID = document.querySelector("#select-project").selectedOptions[0].value;
 
             // Update item values
-            current.item.title = noEmptyInput(newItemTitle.value, "Item");
+            current.item.title = sanitizeTitleInput(newItemTitle.value, "Item");
             current.item.description = newItemDescription.value;
             current.item.dueDate = newItemDate.value;
             current.item.priority = checkedValue;
