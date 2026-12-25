@@ -114,7 +114,7 @@ function createProjectCard(project) {
         renameProjectInput.focus();
 
         const confirmRenameProjectButton = document.createElement("button");
-        confirmRenameProjectButton.classList.add("confirm-project.rename");
+        confirmRenameProjectButton.classList.add("confirm-project-rename");
         confirmRenameProjectButton.textContent = "Confirm";
         confirmRenameProjectButton.addEventListener("click", () => {
             project.name = noEmptyInput(renameProjectInput.value, "Project");
@@ -254,9 +254,7 @@ function createItemFunctionality() {
 
         else if (current.mode === "edit") {
 
-            // Remove item
-            current.project.removeItem(current.item);
-            parentProjectCard.removeChild(document.querySelector(`[data-id="${current.item.id}"]`));
+            const selectedProjectID = document.querySelector("#select-project").selectedOptions[0].value;
 
             // Update item values
             current.item.title = noEmptyInput(newItemTitle.value, "Item");
@@ -264,17 +262,35 @@ function createItemFunctionality() {
             current.item.dueDate = newItemDate.value;
             current.item.priority = checkedValue;
 
-            // Add item to new project
-            const selectedProjectID = document.querySelector("#select-project").selectedOptions[0].value;
-            for (const project of projectsList.list) {
-                if (project.id === selectedProjectID) {
-                    project.addItem(current.item);
-                    const inputItemCard = createItemCard(project, current.item);
-                    const selectedProjectCard = document.querySelector(`[data-id="${selectedProjectID}"] > .project-items`);
-                    selectedProjectCard.appendChild(inputItemCard);
-                    break;
-                }
+            // Project is unchanged
+            if (selectedProjectID === current.project.id) {
+                const currentItemCard = document.querySelector(`[data-id="${current.item.id}"]`);
+                currentItemCard.querySelector(".item-title").textContent = current.item.title;
+                currentItemCard.querySelector(".due-date").textContent = `Due date: ${current.item.dueDate}`;
+                currentItemCard.querySelector(".description").textContent = current.item.description;
+                currentItemCard.querySelector(".priority").textContent = `Priority: ${current.item.priority}`;
             }
+
+            // Item shifted to new project
+            else {
+                
+                // Remove item
+                current.project.removeItem(current.item);
+                parentProjectCard.removeChild(document.querySelector(`[data-id="${current.item.id}"]`));
+    
+                // Add item to new project
+                for (const project of projectsList.list) {
+                    if (project.id === selectedProjectID) {
+                        project.addItem(current.item);
+                        const inputItemCard = createItemCard(project, current.item);
+                        const selectedProjectCard = document.querySelector(`[data-id="${selectedProjectID}"] > .project-items`);
+                        selectedProjectCard.appendChild(inputItemCard);
+                        break;
+                    }
+                }
+
+            }
+
 
         }
 
