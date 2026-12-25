@@ -42,7 +42,7 @@ class Project {
     }
 
     addItem(item) {
-        this.items.push(item);
+        this.items.unshift(item);
     }
 
     removeItem(item) {
@@ -63,7 +63,7 @@ class projectsList {
     }
 
     static addProject(project) {
-        this.list.push(project);
+        this.list.unshift(project);
     }
 
     static removeProject(project) {

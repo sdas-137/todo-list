@@ -210,7 +210,7 @@ function createProjectFunctionality() {
         const newProject = new Project(noEmptyInput(newProjectName.value, "Project"));
         projectsList.addProject(newProject);
         updateStorage();
-        projectsListCard.appendChild(createProjectCard(newProject));
+        projectsListCard.prepend(createProjectCard(newProject));
         formArea.setAttribute("hidden", "");
     });
 
@@ -248,7 +248,7 @@ function createItemFunctionality() {
             current.project.addItem(current.item);
 
             const inputItemCard = createItemCard(current.project, current.item);
-            parentProjectCard.appendChild(inputItemCard);
+            parentProjectCard.prepend(inputItemCard);
 
             // Increment number of items if item area hidden
             const projectItemsHidden = document.querySelector(`[data-id="${current.project.id}"] > .project-items`).hasAttribute("hidden");
