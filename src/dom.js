@@ -261,7 +261,8 @@ function createItemFunctionality() {
                 if (project.id === selectedProjectID) {
                     project.addItem(current.item);
                     const inputItemCard = createItemCard(project, current.item);
-                    document.querySelector(`[data-id="${selectedProjectID}"] > .project-items`).appendChild(inputItemCard);
+                    const selectedProjectCard = document.querySelector(`[data-id="${selectedProjectID}"] > .project-items`);
+                    selectedProjectCard.appendChild(inputItemCard);
                     break;
                 }
             }
@@ -296,6 +297,17 @@ function configureModalValues() {
     if (current.mode === "edit") {
 
         setModalValues("Edit Item", "", "Edit");
+
+        document.querySelector("#new-item-title").value = current.item.title;
+        document.querySelector("#new-item-description").value = current.item.description;
+        document.querySelector("#new-item-date").value = current.item.dueDate;
+        const newItemRadio = document.querySelectorAll(".item-creation-field > input[type='radio']");
+        for (const radio of newItemRadio) {
+            if (radio.value === current.item.priority) {
+                radio.checked = true;
+                break;
+            }
+        }
 
         // Create option to change project when editing item
         const selectNewProjectLabel = document.createElement("label");
