@@ -59,10 +59,11 @@ function createItemCard(project, item) {
     const deleteButton = document.createElement("button");
     deleteButton.classList.add("remove-item");
     deleteButton.textContent = "Remove Item";
+    deleteButton.command = "show-modal";
+    deleteButton.setAttribute("commandfor", "confirm-deletion-dialog");
     deleteButton.addEventListener("click", () => {
-        project.removeItem(item);
-        updateStorage();
-        itemCard.remove();
+        current.updateCurrent("delete-item", project, item);
+        configureConfirmValues();
     });
 
     const editButton = document.createElement("button");
@@ -131,10 +132,11 @@ function createProjectCard(project) {
     const deleteProjectButton = document.createElement("button");
     deleteProjectButton.classList.add("delete-project");
     deleteProjectButton.textContent = "Delete Project";
+    deleteProjectButton.command = "show-modal";
+    deleteProjectButton.setAttribute("commandfor", "confirm-deletion-dialog");
     deleteProjectButton.addEventListener("click", () => {
-        projectsList.removeProject(project);
-        updateStorage();
-        projectCard.remove();
+        current.updateCurrent("delete-project", project, current.item);
+        configureConfirmValues();
     });
 
     const newItemButton = document.createElement("button");
@@ -298,6 +300,7 @@ function configureModalValues() {
 
         setModalValues("Edit Item", "", "Edit");
 
+        // Initialize old values of item in input fields
         document.querySelector("#new-item-title").value = current.item.title;
         document.querySelector("#new-item-description").value = current.item.description;
         document.querySelector("#new-item-date").value = current.item.dueDate;
@@ -333,4 +336,37 @@ function configureModalValues() {
     
 }
 
-export { createItemCard, createProjectCard, populateProjectsList, createProjectFunctionality, createItemFunctionality };
+
+function deleteThingFunctionality() {
+    
+    const deleteYesButton = document.querySelector(".delete-yes");
+    
+    deleteYesButton.addEventListener("click", () => {
+
+        if (current.mode === "delete-item") {
+            current.project.removeItem(current.item);
+            document.querySelector(`[data-id="${current.item.id}"]`).remove();
+        }
+
+        else if (current.mode === "delete-project") {
+            projectsList.removeProject(current.project);
+            document.querySelector(`[data-id="${current.project.id}"]`).remove();
+        }
+
+        updateStorage();
+
+    });
+
+}
+
+
+function configureConfirmValues() {
+
+    const deletingNotice = document.querySelector(".deleting-notice");
+
+    if (current.mode === "delete-item") deletingNotice.textContent = `Removing Item: ${current.item.title}`;
+    else if (current.mode === "delete-project") deletingNotice.textContent = `Deleting Project: ${current.project.name}`;
+
+}
+
+export { createItemCard, createProjectCard, populateProjectsList, createProjectFunctionality, createItemFunctionality, deleteThingFunctionality };
