@@ -9,14 +9,8 @@ import "./stylesheets/styles.css";
 
 
 /*--- Code ---*/
-
-const defaultProject = new Project("Default Project");
-const defaultItem = new Item("Default Item", "Hello World!", "2026-12-31T11:59:59", "low");
-defaultProject.addItem(defaultItem);
-projectsList.addProject(defaultProject);
-updateStorage();
 updateList();
-
+updateStorage();
 populateProjectsList();
 createProjectFunctionality();
 createItemFunctionality();

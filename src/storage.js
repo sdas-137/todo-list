@@ -1,4 +1,4 @@
-import { Project, projectsList , CustomList} from "./todo.js";
+import { Item, Project, projectsList , CustomList} from "./todo.js";
 
 function updateStorage() {
     localStorage.setItem("projects", JSON.stringify(projectsList.list));
@@ -6,7 +6,15 @@ function updateStorage() {
 
 function updateList() {
 
-    const storageList = JSON.parse(localStorage.getItem("projects"));
+    let storageList = JSON.parse(localStorage.getItem("projects"));
+
+    if (storageList === null) {
+        const defaultProject = new Project("Default Project");
+        const defaultItem = new Item("Default Item", "Hello World!", "2026-12-31T11:59:59", "low");
+        defaultProject.addItem(defaultItem);
+        projectsList.addProject(defaultProject);
+        storageList = projectsList.list;
+    }
 
     projectsList.clear();
 

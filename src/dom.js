@@ -250,6 +250,14 @@ function createItemFunctionality() {
             const inputItemCard = createItemCard(current.project, current.item);
             parentProjectCard.appendChild(inputItemCard);
 
+            // Increment number of items if item area hidden
+            const projectItemsHidden = document.querySelector(`[data-id="${current.project.id}"] > .project-items`).hasAttribute("hidden");
+            if (projectItemsHidden) {
+                console.log("bazinga");
+                const showItemsButton = document.querySelector(`[data-id="${current.project.id}"] > .show-items`);
+                showItemsButton.textContent = `Show Items (${current.project.items.length})`;
+            }
+
         }
 
         else if (current.mode === "edit") {
