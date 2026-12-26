@@ -34,9 +34,7 @@ function sanitizeTitleInput(input, type) {
 
     // Remove leading and trailing whitespace and create default name if blank
     input = input.trim();
-    const oldInput = input;
     if (input === "") input = `Unnamed ${type}`;
-    if (input === oldInput) return input;
 
     let namesList = [];
 
@@ -49,6 +47,10 @@ function sanitizeTitleInput(input, type) {
         for (const project of projectsList.list) {
             namesList.push(project.name);
         }
+    }
+
+    if (current.mode === "edit") {
+        namesList.splice(namesList.indexOf(input), 1);
     }
 
     input = resolveName(input, namesList);
@@ -76,7 +78,16 @@ function createItemCard(project, item) {
 
     const itemCardTitle = document.createElement("h4");
     itemCardTitle.classList.add("item-title");
+    itemCardTitle.style.display = "inline"; // Putting inside CSS is better
     itemCardTitle.textContent = item.title;
+
+    const itemCardChecked = document.createElement("input");
+    itemCardChecked.type = "checkbox";
+    if (item.checked) itemCardChecked.setAttribute("checked", "");
+    itemCardChecked.addEventListener("change", () => {
+        item.checked = itemCardChecked.checked;
+        updateStorage();
+    });
 
     const itemCardDueDate = document.createElement("p");
     itemCardDueDate.classList.add("due-date");
@@ -124,7 +135,7 @@ function createItemCard(project, item) {
         configureModalValues();
     });
 
-    itemCard.append(itemCardTitle, itemCardDueDate, toggleHiddenButton, itemCardHidden, editButton, deleteButton);
+    itemCard.append(itemCardTitle, itemCardChecked, itemCardDueDate, toggleHiddenButton, itemCardHidden, editButton, deleteButton);
 
     return itemCard;
 
@@ -144,6 +155,8 @@ function createProjectCard(project) {
     renameProjectButton.classList.add("rename-project");
     renameProjectButton.textContent = "Rename Project";
     renameProjectButton.addEventListener("click", () => {
+
+        current.updateCurrent("edit", current.project, current.item);
 
         const renameProjectInput = document.createElement("input");
         renameProjectInput.type = "text";
@@ -254,6 +267,7 @@ function createProjectFunctionality() {
     });
 
     createProjectButton.addEventListener("click", () => {
+        current.updateCurrent("create", current.project, current.item);
         const newProject = new Project(sanitizeTitleInput(newProjectName.value, "Project"));
         projectsList.addProject(newProject);
         updateStorage();

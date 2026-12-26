@@ -22,6 +22,7 @@ class Item {
         this.dueDate = dueDate;
         this.priority = priority;
         this.id = crypto.randomUUID();
+        this.checked = false;
     }
 
 }
