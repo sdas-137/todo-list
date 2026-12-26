@@ -1,5 +1,6 @@
 import { Item, Project, projectsList } from "./todo.js";
 import { updateStorage } from "./storage.js";
+import { resolveName } from "./name-system.js";
 
 
 /* Helper class to hold current selected stuff
@@ -31,13 +32,28 @@ const current = {
 */
 function sanitizeTitleInput(input, type) {
 
-    let newInput = (input.trim() === "") ? `Unnamed ${type}` : input;
-    let repeatCount;
-    if (type === "Item") {
+    // Remove leading and trailing whitespace and create default name if blank
+    input = input.trim();
+    const oldInput = input;
+    if (input === "") input = `Unnamed ${type}`;
+    if (input === oldInput) return input;
 
+    let namesList = [];
+
+    if (type === "Item") {
+        for (const item of current.project.items) {
+            namesList.push(item.title);
+        }
+    }
+    else if (type === "Project") {
+        for (const project of projectsList.list) {
+            namesList.push(project.name);
+        }
     }
 
-    return newInput;
+    input = resolveName(input, namesList);
+
+    return input;
 
 }
 
@@ -203,7 +219,7 @@ function populateProjectsList() {
 
     for (const project of projectsList.list) { // Then populate
         const projectCard = createProjectCard(project);
-        projectsListCard.prepend(projectCard);
+        projectsListCard.appendChild(projectCard);
     }
 
 }
