@@ -1,9 +1,26 @@
+function incrementCount(inputName) {
+
+    let str = inputName[0]; // str is of form "abc (xyz)" where x, y, z are digits
+    let num = [];
+    let i;
+    for (i = str.length - 2; str[i] != '('; i--) {
+        num.push(str[i]);
+    }
+    num = String(Number(num.reverse().join('')) + 1);
+    i++;
+
+    str = `${str.slice(0, i)}${num})`;
+
+    inputName[0] = str;
+
+}
+
 // Recursive function to repeatedly check repetitions
 function resolveNameRecurr(inputName, namesList) {
     for (const item of namesList) {
         if (inputName[0] === item) {
-            if (/ \(\d+\)$/.test(item)) {
-                inputName[0] = `${inputName[0].slice(0, inputName[0].length - 4)} (${Number(item[item.length - 2]) + 1})`;
+            if (/ \(\d+\)$/.test(item)) { // Check if " (x)" at end of item
+                incrementCount(inputName);
             }
             else inputName[0] = `${inputName[0]} (1)`;
             resolveNameRecurr(inputName, namesList);
