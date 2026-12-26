@@ -1,6 +1,6 @@
 import { Item, Project, projectsList } from "./todo.js";
 import { updateStorage } from "./storage.js";
-import { resolveName } from "./name-system.js";
+import { resolveName, listItems } from "./name-system.js";
 
 
 /* Helper class to hold current selected stuff
@@ -55,6 +55,15 @@ function sanitizeTitleInput(input, type) {
 
     return input;
 
+}
+
+
+// Helper function to list item names when items are hidden
+function listItemNames(containerElement, itemsList) {
+    let namesList = [];
+    for (const item of itemsList) namesList.push(item.title);
+    const result = listItems(namesList);
+    containerElement.textContent = result;
 }
 
 
@@ -115,7 +124,7 @@ function createItemCard(project, item) {
         configureModalValues();
     });
 
-    itemCard.append(itemCardTitle, itemCardDueDate, toggleHiddenButton, itemCardHidden, deleteButton, editButton);
+    itemCard.append(itemCardTitle, itemCardDueDate, toggleHiddenButton, itemCardHidden, editButton, deleteButton);
 
     return itemCard;
 
@@ -196,15 +205,20 @@ function createProjectCard(project) {
         projectCardItems.appendChild(itemCard);
     }
 
+    const projectCardItemTitles = document.createElement("p");
+    projectCardItemTitles.classList.add("project-item-titles");
+    listItemNames(projectCardItemTitles, project.items);
+
     const toggleItemsButton = document.createElement("button");
     toggleItemsButton.classList.add("show-items");
     toggleItemsButton.textContent = `Show Items (${project.items.length})`;
     toggleItemsButton.addEventListener("click", () => {
         projectCardItems.toggleAttribute("hidden");
+        projectCardItemTitles.toggleAttribute("hidden");
         toggleItemsButton.textContent = (projectCardItems.hasAttribute("hidden")) ? `Show Items (${project.items.length})` : "Hide Items";
     });
 
-    projectCard.append(projectCardName, deleteProjectButton, newItemButton, toggleItemsButton, projectCardItems);
+    projectCard.append(projectCardName, projectCardItemTitles, toggleItemsButton, newItemButton, deleteProjectButton, projectCardItems);
     projectCard.dataset.id = project.id;
 
     return projectCard;
@@ -267,6 +281,7 @@ function createItemFunctionality() {
     createItemButton.addEventListener("click", () => {
 
         const parentProjectCard = document.querySelector(`[data-id="${current.project.id}"] > .project-items`);
+        const projectCardItemTitles = document.querySelector(`[data-id="${current.project.id}"] > .project-item-titles`);
         
         let checkedValue = "high";
         for (const radio of newItemRadio) {
@@ -325,7 +340,9 @@ function createItemFunctionality() {
                         project.addItem(current.item);
                         const inputItemCard = createItemCard(project, current.item);
                         const selectedProjectCard = document.querySelector(`[data-id="${selectedProjectID}"] > .project-items`);
+                        const selectedProjectCardItemTitles = document.querySelector(`[data-id="${selectedProjectID}"] > .project-item-titles`);
                         selectedProjectCard.appendChild(inputItemCard);
+                        listItemNames(selectedProjectCardItemTitles, project.items);
                         break;
                     }
                 }
@@ -334,6 +351,8 @@ function createItemFunctionality() {
 
 
         }
+
+        listItemNames(projectCardItemTitles, current.project.items);
 
         updateStorage();
 
@@ -410,6 +429,8 @@ function deleteThingFunctionality() {
         if (current.mode === "delete-item") {
             current.project.removeItem(current.item);
             document.querySelector(`[data-id="${current.item.id}"]`).remove();
+            const projectCardItemTitles = document.querySelector(`[data-id="${current.project.id}"] > .project-item-titles`);
+            listItemNames(projectCardItemTitles, current.project.items);
         }
 
         else if (current.mode === "delete-project") {

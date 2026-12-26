@@ -17,4 +17,21 @@ function resolveName(inputName, namesList) {
     return resolveNameRecurr([inputName], namesList)[0];
 }
 
-export { resolveName };
+
+// Prettify text showing list of item names under project
+function listItems(namesList) {
+
+    if (namesList.length === 0) return "No items";
+
+    let outputString = namesList[0];
+    for (let i = 1; i < Math.min(namesList.length, 3); i++) {
+        outputString = `${outputString}, ${namesList[i]}`;
+    }
+
+    if (namesList.length > 3) outputString = `${outputString}...`;
+
+    return outputString;
+
+}
+
+export { resolveName, listItems };
