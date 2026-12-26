@@ -22,7 +22,7 @@ function updateList() {
     for (const projectProperties of storageList) {
         const project = new Project(projectProperties.name);
         project.items = new CustomList(...projectProperties.items);
-        projectsList.addProject(project);
+        projectsList.list.push(project); // Prevent reversing
     }
 
 }

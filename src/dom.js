@@ -190,6 +190,7 @@ function createProjectCard(project) {
 
     const projectCardItems = document.createElement("div");
     projectCardItems.classList.add("project-items");
+    projectCardItems.setAttribute("hidden", "");
     for (const item of project.items) {
         const itemCard = createItemCard(project, item);
         projectCardItems.appendChild(itemCard);
@@ -197,7 +198,7 @@ function createProjectCard(project) {
 
     const toggleItemsButton = document.createElement("button");
     toggleItemsButton.classList.add("show-items");
-    toggleItemsButton.textContent = "Hide Items";
+    toggleItemsButton.textContent = `Show Items (${project.items.length})`;
     toggleItemsButton.addEventListener("click", () => {
         projectCardItems.toggleAttribute("hidden");
         toggleItemsButton.textContent = (projectCardItems.hasAttribute("hidden")) ? `Show Items (${project.items.length})` : "Hide Items";
