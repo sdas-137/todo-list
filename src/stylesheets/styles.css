@@ -6,10 +6,11 @@
     --medium-item-bg-color: #ffff80;
     --high-item-bg-color: #ff8080;
     --dialog-bg-color: #f4e4cd;
-    --default-btn-bg-color: #ffd062;
-    --default-btn-hover-bg-color: #ffc53e;
-    --default-btn-active-bg-color: #ffb300;
-    --default-font-color: #000000;
+    --neutral-btn-bg-color: #ffd062;
+    --neutral-btn-hover-bg-color: #ffc53e;
+    --neutral-btn-active-bg-color: #ffb300;
+    --default-font-color: #1C1C1C;
+    --project-item-titles-font-color: #333333;
 }
 
 body {
@@ -27,18 +28,18 @@ button {
     border: 2px solid var(--default-border-color);
     border-radius: 4px;
     box-shadow: 0px 1px;
-    background-color: var(--default-btn-bg-color);
+    background-color: var(--neutral-btn-bg-color);
 }
 
 button:hover {
-    background-color: var(--default-btn-hover-bg-color);
+    background-color: var(--neutral-btn-hover-bg-color);
 }
 
 button:active {
     box-shadow: none;
     position: relative;
     top: 1px;
-    background-color: var(--default-btn-active-bg-color);
+    background-color: var(--neutral-btn-active-bg-color);
 }
 
 .project-buttons-container,
@@ -69,6 +70,10 @@ button:active {
 
 .project-creation-field {
     margin-bottom: 0.5rem;
+}
+
+.create-project {
+    margin-right: 0.5rem;
 }
 
 .projects {
@@ -102,11 +107,13 @@ button:active {
 
 .project-item-titles {
     margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--project-item-titles-font-color);
 }
 
 .item {
     margin-top: 1rem;
-    padding: 1rem 0.5rem;
+    padding: 0.5rem 0.5rem 1rem 0.5rem;
     border: 2px solid var(--default-border-color);
     border-radius: 8px;
     box-shadow: 1px 1px;
@@ -150,6 +157,17 @@ dialog > form > * {
     margin-bottom: 0.6rem;
 }
 
+.create-item {
+    margin-right: 0.5rem;
+}
+
 #confirm-deletion-dialog > * {
     margin-bottom: 0.6rem;
+    text-align: center;
+}
+
+.deletion-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 1rem;
 }
