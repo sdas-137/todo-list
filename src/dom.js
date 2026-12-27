@@ -136,7 +136,11 @@ function createItemCard(project, item) {
         configureModalValues();
     });
 
-    itemCard.append(itemCardTitle, itemCardChecked, itemCardDueDate, toggleHiddenButton, itemCardHidden, editButton, deleteButton);
+    const itemCardButtonContainer = document.createElement("div");
+    itemCardButtonContainer.classList.add("buttons-container");
+    itemCardButtonContainer.append(editButton, deleteButton);
+
+    itemCard.append(itemCardTitle, itemCardChecked, itemCardDueDate, toggleHiddenButton, itemCardHidden, itemCardButtonContainer);
 
     return itemCard;
 
@@ -232,7 +236,11 @@ function createProjectCard(project) {
         toggleItemsButton.textContent = (projectCardItems.hasAttribute("hidden")) ? `Show Items (${project.items.length})` : "Hide Items";
     });
 
-    projectCard.append(projectCardName, projectCardItemTitles, toggleItemsButton, newItemButton, deleteProjectButton, projectCardItems);
+    const projectButtonContainer = document.createElement("div");
+    projectButtonContainer.classList.add("project-buttons-container");
+    projectButtonContainer.append(toggleItemsButton, newItemButton, deleteProjectButton);
+
+    projectCard.append(projectCardName, projectCardItemTitles, projectButtonContainer, projectCardItems);
     projectCard.dataset.id = project.id;
 
     return projectCard;
@@ -317,7 +325,7 @@ function createItemFunctionality() {
             // Increment number of items if item area hidden
             const projectItemsHidden = document.querySelector(`[data-id="${current.project.id}"] > .project-items`).hasAttribute("hidden");
             if (projectItemsHidden) {
-                const showItemsButton = document.querySelector(`[data-id="${current.project.id}"] > .show-items`);
+                const showItemsButton = document.querySelector(`[data-id="${current.project.id}"] > .project-buttons-container > .show-items`); //
                 showItemsButton.textContent = `Show Items (${current.project.items.length})`;
             }
 

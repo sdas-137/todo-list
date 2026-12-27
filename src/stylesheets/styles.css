@@ -41,6 +41,19 @@ button:active {
     background-color: var(--default-btn-active-bg-color);
 }
 
+.project-buttons-container,
+.buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.delete-project,
+.remove-item {
+    margin-left: auto;
+}
+
 .site-title {
     margin-bottom: 1rem;
 }
@@ -71,10 +84,6 @@ button:active {
     box-shadow: 1px 1px;
 }
 
-.project > button {
-    margin-right: 0.5rem;
-}
-
 .project-name {
     margin-bottom: 0.5rem;
 }
@@ -95,13 +104,9 @@ button:active {
     margin-bottom: 1rem;
 }
 
-.delete-project {
-    margin-top: 0.5rem;
-}
-
 .item {
     margin-top: 1rem;
-    padding: 0.5rem;
+    padding: 1rem 0.5rem;
     border: 2px solid var(--default-border-color);
     border-radius: 8px;
     box-shadow: 1px 1px;
@@ -120,10 +125,6 @@ button:active {
     background-color: var(--high-item-bg-color);
 }
 
-.item > button {
-    margin-right: 0.5rem;
-}
-
 .item-checkbox {
     margin-left: 0.5rem;
     position: relative;
@@ -134,16 +135,8 @@ button:active {
     margin: 0.5rem 0 0.5rem 0;
 }
 
-.edit-item {
-    margin-bottom: 0.5rem;
-}
-
 .description {
     margin: 1rem 0 0.5rem 0;
-}
-
-.priority {
-    margin-bottom: 1rem;
 }
 
 dialog {
