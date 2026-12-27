@@ -26,9 +26,37 @@ body {
 
 .project {
     margin-bottom: 1rem;
-    padding: 0.5rem;
+    padding: 0.5rem 1rem 1.5rem 1rem;
     border: 2px solid black;
     border-radius: 8px;
+}
+
+.project > button {
+    margin-right: 0.5rem;
+}
+
+.project-name {
+    margin-bottom: 0.5rem;
+}
+
+.rename-project {
+    margin-left: 0.5rem;
+}
+
+#rename-project-input {
+    margin: 0 0.5rem 0.5rem 0;
+}
+
+.confirm-project-rename {
+    margin-right: 0.5rem;
+}
+
+.project-item-titles {
+    margin-bottom: 1rem;
+}
+
+.delete-project {
+    margin-top: 0.5rem;
 }
 
 .item {
@@ -36,4 +64,30 @@ body {
     padding: 0.5rem;
     border: 2px solid black;
     border-radius: 8px;
+}
+
+.item > button {
+    margin-right: 0.5rem;
+}
+
+.item-checkbox {
+    margin-left: 0.5rem;
+    position: relative;
+    top: 0.12rem;
+}
+
+.due-date {
+    margin: 0.5rem 0 0.5rem 0;
+}
+
+.edit-item {
+    margin-bottom: 0.5rem;
+}
+
+.description {
+    margin: 1rem 0 0.5rem 0;
+}
+
+.priority {
+    margin-bottom: 1rem;
 }

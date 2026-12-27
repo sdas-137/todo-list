@@ -82,6 +82,7 @@ function createItemCard(project, item) {
     itemCardTitle.textContent = item.title;
 
     const itemCardChecked = document.createElement("input");
+    itemCardChecked.classList.add("item-checkbox");
     itemCardChecked.type = "checkbox";
     if (item.checked) itemCardChecked.setAttribute("checked", "");
     itemCardChecked.addEventListener("change", () => {
@@ -153,7 +154,7 @@ function createProjectCard(project) {
 
     const renameProjectButton = document.createElement("button");
     renameProjectButton.classList.add("rename-project");
-    renameProjectButton.textContent = "Rename Project";
+    renameProjectButton.textContent = "Rename";
     renameProjectButton.addEventListener("click", () => {
 
         current.updateCurrent("edit", current.project, current.item);
