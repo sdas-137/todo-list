@@ -1,6 +1,7 @@
 import { Item, Project, projectsList } from "./todo.js";
 import { updateStorage } from "./storage.js";
 import { resolveName, listItems } from "./name-system.js";
+import { myFormat } from "./date-system.js";
 
 
 /* Helper class to hold current selected stuff
@@ -92,7 +93,7 @@ function createItemCard(project, item) {
 
     const itemCardDueDate = document.createElement("p");
     itemCardDueDate.classList.add("due-date");
-    itemCardDueDate.textContent = `Due date: ${item.dueDate}`;
+    itemCardDueDate.textContent = `Due: ${myFormat(item.dueDate)}`;
 
     const itemCardHidden = document.createElement("div");
     itemCardHidden.classList.add("hidden");
@@ -345,7 +346,7 @@ function createItemFunctionality() {
             if (selectedProjectID === current.project.id) {
                 const currentItemCard = document.querySelector(`[data-id="${current.item.id}"]`);
                 currentItemCard.querySelector(".item-title").textContent = current.item.title;
-                currentItemCard.querySelector(".due-date").textContent = `Due date: ${current.item.dueDate}`;
+                currentItemCard.querySelector(".due-date").textContent = `Due: ${myFormat(current.item.dueDate)}`;
                 currentItemCard.querySelector(".description").textContent = current.item.description;
                 currentItemCard.querySelector(".priority").textContent = `Priority: ${current.item.priority}`;
                 currentItemCard.dataset.priority = current.item.priority;

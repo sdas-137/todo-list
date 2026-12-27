@@ -10,7 +10,7 @@ function updateList() {
 
     if (storageList === null) {
         const defaultProject = new Project("Default Project");
-        const defaultItem = new Item("Default Item", "Hello World!", "2026-12-31T11:59:59", "low");
+        const defaultItem = new Item("Default Item", "Hello World!", "2026-12-31T11:59", "low");
         defaultProject.addItem(defaultItem);
         projectsList.addProject(defaultProject);
         storageList = projectsList.list;
