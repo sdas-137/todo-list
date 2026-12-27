@@ -9,14 +9,14 @@
 <body>
     <h1 class="site-title">ToDo List</h1>
     <h2 class="projects-title">Your Projects</h2>
-    <button class="new-project">+ Project</button>
+    <button class="new-project good">+ Project</button>
     <form class="project-creation-form" hidden>
         <div class="project-creation-field">
             <label for="new-project-name">New Project Name:</label>
             <input type="text" id="new-project-name" name="new-project-name">
         </div>
-        <button type="reset" class="create-project">Create Project</button>
-        <button type="reset" class="cancel-project">Cancel</button>
+        <button type="reset" class="create-project good">Create Project</button>
+        <button type="reset" class="cancel-project bad">Cancel</button>
     </form>
     <div class="projects"></div>
     <dialog id="item-creation-dialog">
@@ -50,15 +50,15 @@
                     <input type="radio" id="new-item-high" name="new-item-priority" value="high" checked>
                 </div>
             </fieldset>
-            <button type="button" command="close" commandfor="item-creation-dialog" class="create-item">Create</button>
-            <button type="button" command="close" commandfor="item-creation-dialog" class="cancel-item">Cancel</button>
+            <button type="button" command="close" commandfor="item-creation-dialog" class="create-item good">Create</button>
+            <button type="button" command="close" commandfor="item-creation-dialog" class="cancel-item bad">Cancel</button>
         </form>
     </dialog>
     <dialog id="confirm-deletion-dialog">
         <p class="deleting-notice"></p>
         <p class="are-you-sure">Are you sure?</p>
         <div class="deletion-buttons">
-            <button command="close" commandfor="confirm-deletion-dialog" class="delete-yes">Yes</button>
+            <button command="close" commandfor="confirm-deletion-dialog" class="delete-yes bad">Yes</button>
             <button command="close" commandfor="confirm-deletion-dialog" class="delete-no">No</button>
         </div>
     </dialog>

@@ -117,7 +117,7 @@ function createItemCard(project, item) {
     });
 
     const deleteButton = document.createElement("button");
-    deleteButton.classList.add("remove-item");
+    deleteButton.classList.add("remove-item", "bad");
     deleteButton.textContent = "Remove Item";
     deleteButton.command = "show-modal";
     deleteButton.setAttribute("commandfor", "confirm-deletion-dialog");
@@ -196,7 +196,7 @@ function createProjectCard(project) {
     projectCardName.appendChild(renameProjectButton);
 
     const deleteProjectButton = document.createElement("button");
-    deleteProjectButton.classList.add("delete-project");
+    deleteProjectButton.classList.add("delete-project", "bad");
     deleteProjectButton.textContent = "Delete Project";
     deleteProjectButton.command = "show-modal";
     deleteProjectButton.setAttribute("commandfor", "confirm-deletion-dialog");
@@ -206,7 +206,7 @@ function createProjectCard(project) {
     });
 
     const newItemButton = document.createElement("button");
-    newItemButton.classList.add("new-item");
+    newItemButton.classList.add("new-item", "good");
     newItemButton.textContent = "+ Item";
     newItemButton.command = "show-modal";
     newItemButton.setAttribute("commandfor", "item-creation-dialog");

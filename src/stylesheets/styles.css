@@ -4,11 +4,17 @@
     --project-bg-color: #b5d6ff;
     --low-item-bg-color: #80ff80;
     --medium-item-bg-color: #ffff80;
-    --high-item-bg-color: #ff8080;
+    --high-item-bg-color: #ffa4a4;
     --dialog-bg-color: #f4e4cd;
+    --good-btn-bg-color: #7eff64;
+    --good-btn-hover-bg-color: #65f947;
+    --good-btn-active-bg-color: #47ec26;
     --neutral-btn-bg-color: #ffd062;
     --neutral-btn-hover-bg-color: #ffc53e;
     --neutral-btn-active-bg-color: #ffb300;
+    --bad-btn-bg-color: #ff8080;
+    --bad-btn-hover-bg-color: #ff5c5c;
+    --bad-btn-active-bg-color: #ff3333;
     --default-font-color: #1C1C1C;
     --project-item-titles-font-color: #333333;
 }
@@ -40,6 +46,30 @@ button:active {
     position: relative;
     top: 1px;
     background-color: var(--neutral-btn-active-bg-color);
+}
+
+.good {
+    background-color: var(--good-btn-bg-color);
+}
+
+.good:hover {
+    background-color: var(--good-btn-hover-bg-color);
+}
+
+.good:active {
+    background-color: var(--good-btn-active-bg-color);
+}
+
+.bad {
+    background-color: var(--bad-btn-bg-color);
+}
+
+.bad:hover {
+    background-color: var(--bad-btn-hover-bg-color);
+}
+
+.bad:active {
+    background-color: var(--bad-btn-active-bg-color);
 }
 
 .project-buttons-container,
