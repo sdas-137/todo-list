@@ -340,6 +340,7 @@ function createItemFunctionality() {
                 currentItemCard.querySelector(".due-date").textContent = `Due date: ${current.item.dueDate}`;
                 currentItemCard.querySelector(".description").textContent = current.item.description;
                 currentItemCard.querySelector(".priority").textContent = `Priority: ${current.item.priority}`;
+                currentItemCard.dataset.priority = current.item.priority;
             }
 
             // Item shifted to new project
