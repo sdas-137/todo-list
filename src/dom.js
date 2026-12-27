@@ -264,6 +264,7 @@ function createProjectFunctionality() {
 
     newProjectButton.addEventListener("click", () => {
         formArea.removeAttribute("hidden");
+        newProjectName.focus();
     });
 
     createProjectButton.addEventListener("click", () => {
@@ -315,7 +316,6 @@ function createItemFunctionality() {
             // Increment number of items if item area hidden
             const projectItemsHidden = document.querySelector(`[data-id="${current.project.id}"] > .project-items`).hasAttribute("hidden");
             if (projectItemsHidden) {
-                console.log("bazinga");
                 const showItemsButton = document.querySelector(`[data-id="${current.project.id}"] > .show-items`);
                 showItemsButton.textContent = `Show Items (${current.project.items.length})`;
             }
@@ -353,9 +353,15 @@ function createItemFunctionality() {
                     if (project.id === selectedProjectID) {
                         project.addItem(current.item);
                         const inputItemCard = createItemCard(project, current.item);
-                        const selectedProjectCard = document.querySelector(`[data-id="${selectedProjectID}"] > .project-items`);
-                        const selectedProjectCardItemTitles = document.querySelector(`[data-id="${selectedProjectID}"] > .project-item-titles`);
-                        selectedProjectCard.appendChild(inputItemCard);
+                        const selectedProjectCard = document.querySelector(`[data-id="${selectedProjectID}"]`);
+                        const selectedProjectCardItems = selectedProjectCard.querySelector(".project-items");
+                        const selectedProjectCardItemTitles = selectedProjectCard.querySelector(".project-item-titles");
+                        const projectItemsHidden = selectedProjectCard.querySelector(".project-items").hasAttribute("hidden");
+                        if (projectItemsHidden) {
+                            const showItemsButton = selectedProjectCard.querySelector(".show-items");
+                            showItemsButton.textContent = `Show Items (${project.items.length})`;
+                        }
+                        selectedProjectCardItems.prepend(inputItemCard);
                         listItemNames(selectedProjectCardItemTitles, project.items);
                         break;
                     }
